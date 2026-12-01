@@ -208,3 +208,12 @@ target/
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/eclipse,java,java-web,intellij,visualstudiocode
+
+# Maven
+pom.xml.versionsBackup
+dependency-reduced-pom.xml
+.mvn/timing.properties
+
+# Operating systems
+.DS_Store
+Thumbs.db
