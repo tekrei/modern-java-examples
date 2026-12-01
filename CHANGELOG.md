@@ -6,11 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.3.0] - 2026-12-01
+
+### Added
+- Added an RSS/Atom reader with persisted subscriptions, secure XML parsing, and virtual-thread refreshes.
+- Added offline parser and subscription-store tests for the RSS/Atom reader.
+
+### Changed
+- Bumped the shared Maven revision to 2.3.0.
+
+---
+
 ## [2.2.0] - 2026-12-01
 
 ### Added
+- Added a local-first Markdown knowledge base with a Swing editor, file-backed notes, live search, and modified-time metadata.
+
+### Changed
+- Centralized the release version in the root POM's `${revision}` property.
+- Added Maven `exec:java` run commands so README instructions do not hardcode versioned jar filenames.
+- Expanded the workspace documentation to cover all 17 modules.
+
+---
+
+## [2.1.0] - 2026-12-01
+
+### Added
 - Added a Java 25 feature module covering module imports, scoped values, flexible constructor bodies, and compact source files.
-- Added a local-first Markdown knowledge base with file-backed notes and search.
 - Added focused tests for the Java 25 feature examples and documented how to build and run them.
 
 ### Changed
