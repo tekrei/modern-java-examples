@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.1.0] - 2026-12-01
+
+### Added
+- Added a Java 25 feature module covering module imports, scoped values, flexible constructor bodies, and compact source files.
+- Added focused tests for the Java 25 feature examples and documented how to build and run them.
+
+### Changed
+- Configured CodeQL builds to use JDK 25 explicitly.
+- Updated JUnit Jupiter, Maven Compiler, Surefire, Versions, and Assembly plugin versions.
+- Kept jsoup at 1.24.1, newer than the 1.23.1 version proposed by the open Dependabot update.
+
+---
+
 ## [2.0.0] - 2026-12-01
 
 ### Added
