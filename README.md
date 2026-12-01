@@ -1,15 +1,15 @@
 # modern-java-examples
 
-**Modern Java Examples** — A modular collection of 18 self-contained Java 25 example applications managed with a single Maven reactor POM.
+**Modern Java Examples** — A modular collection of 19 self-contained Java 25 example applications managed with a single Maven reactor POM.
 
 [![Java CI](https://github.com/tekrei/modern-java-examples/actions/workflows/ci.yml/badge.svg)](https://github.com/tekrei/modern-java-examples/actions/workflows/ci.yml)
 [![Java 25](https://img.shields.io/badge/Java-25-orange.svg)](https://openjdk.org/projects/jdk/25/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-red.svg)](https://maven.apache.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-The repository covers desktop GUI development (Swing and Java 3D), networking (Sockets and RMI), JDBC and SQLite, XML and JSON processing, reflection, image processing, multithreading, minimax AI, stable Java 25 language/API features, a local Markdown knowledge base, and an RSS/Atom reader.
+The repository covers desktop GUI development (Swing and Java 3D), networking (Sockets and RMI), JDBC and SQLite, XML and JSON processing, reflection, image processing, multithreading, minimax AI, stable Java 25 language/API features, a local Markdown knowledge base, an RSS/Atom reader, and file integrity scanning.
 
-> Originally written between 2005 and 2009, expanded and modernized in 2026 as a Java 25, 18-module Maven workspace.
+> Originally written between 2005 and 2009, expanded and modernized in 2026 as a Java 25, 19-module Maven workspace.
 
 ---
 
@@ -29,6 +29,7 @@ modern-java-examples/
 ├── currency-reader/            # XML currency exchange reader
 ├── db2pojo/                    # Database-to-POJO generator
 ├── dsrmi/                      # Distributed RMI example
+├── file-integrity-scanner/     # Read-only SHA-256 duplicate-file scanner
 ├── java-25-features/           # Stable Java 25 language and API examples
 ├── markdown-knowledge-base/    # Local Markdown notes with search
 ├── rss-atom-reader/            # Swing RSS and Atom feed reader
@@ -55,6 +56,7 @@ modern-java-examples/
 | [`currency-reader/`](./currency-reader) | `currencyreader.Main` | XML reading and currency parsing example. |
 | [`db2pojo/`](./db2pojo) | `db2pojo.Db2Pojo` | Swing tool that generates POJO classes from database metadata. |
 | [`dsrmi/`](./dsrmi) | `dsrmi.client.ClientFrame` | Java RMI distributed information retrieval example with Jackson XML. |
+| [`file-integrity-scanner/`](./file-integrity-scanner) | `integrity.Main` | Read-only recursive SHA-256 scanning with duplicate detection and progress. |
 | [`java-25-features/`](./java-25-features) | `features.ModuleImportExample` | Module imports, scoped values, flexible constructor bodies, and compact source files. |
 | [`markdown-knowledge-base/`](./markdown-knowledge-base) | `knowledgebase.Main` | Local-first Markdown notes with title/content search and modified-time metadata. |
 | [`rss-atom-reader/`](./rss-atom-reader) | `feedreader.Main` | RSS 2.0 and Atom reader with saved subscriptions and asynchronous refresh. |
@@ -82,6 +84,7 @@ describes the expected first result:
 | `currency-reader` | `mvn -pl currency-reader compile exec:java` | Loads and displays current currency values; internet access is required. |
 | `db2pojo` | `mvn -pl db2pojo compile exec:java` | Opens the database-to-POJO generator. |
 | `dsrmi` | `mvn -pl dsrmi compile exec:java` | Starts the RMI client; an RMI service must be available. |
+| `file-integrity-scanner` | `mvn -pl file-integrity-scanner compile exec:java -Dexec.args="/path/to/folder"` | Reports file hashes and duplicate groups without modifying files. |
 | `java-25-features` | `mvn -pl java-25-features compile exec:java` | Prints a summary of stable Java 25 features. |
 | `markdown-knowledge-base` | `mvn -pl markdown-knowledge-base compile exec:java` | Opens a local Markdown note editor with live search. |
 | `rss-atom-reader` | `mvn -pl rss-atom-reader compile exec:java` | Opens the feed reader; adding and refreshing feeds requires internet access. |
@@ -151,7 +154,7 @@ mvn test
 mvn -pl one-operation test
 ```
 
-All 18 modules include JUnit Jupiter test sources covering public APIs or isolated, testable example behavior.
+All 19 modules include JUnit Jupiter test sources covering public APIs or isolated, testable example behavior.
 
 Run a module through Maven:
 

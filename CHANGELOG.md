@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.4.0] - 2026-12-01
+
+### Added
+- Added a read-only file integrity scanner with SHA-256 duplicate detection and virtual-thread hashing.
+- Added tests confirming duplicate detection, progress reporting, and that scanned files are not modified.
+
+### Changed
+- Bumped the shared Maven revision to 2.4.0.
+
+---
+
 ## [2.3.0] - 2026-12-01
 
 ### Added
