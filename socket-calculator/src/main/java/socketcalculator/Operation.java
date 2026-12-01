@@ -1,20 +1,18 @@
 package socketcalculator;
 
-import java.io.Serializable;
-
 /**
  * This class is used to transfer data over socket, hence it should be
- * serializable.
+ * represented as primitive fields in the socket protocol.
  */
-class Operation implements Serializable {
-    private final OperationType operation;
+class Operation {
+    private final OperationType operationType;
     private final int number1;
     private final int number2;
     private float result;
 
     Operation(OperationType operation, int number1, int number2) {
         super();
-        this.operation = operation;
+        this.operationType = operation;
         this.number1 = number1;
         this.number2 = number2;
     }
@@ -28,7 +26,7 @@ class Operation implements Serializable {
     }
 
     OperationType getOperationType() {
-        return operation;
+        return operationType;
     }
 
     int getNumber1() {
@@ -40,6 +38,25 @@ class Operation implements Serializable {
     }
 
     enum OperationType {
-        ADD, MULTIPLY, DIVIDE, SUBTRACT
+        ADD(0), MULTIPLY(1), DIVIDE(2), SUBTRACT(3);
+
+        private final int wireCode;
+
+        OperationType(int wireCode) {
+            this.wireCode = wireCode;
+        }
+
+        int getWireCode() {
+            return wireCode;
+        }
+
+        static OperationType fromWireCode(int wireCode) {
+            for (OperationType operationType : values()) {
+                if (operationType.wireCode == wireCode) {
+                    return operationType;
+                }
+            }
+            throw new IllegalArgumentException("Invalid operation code: " + wireCode);
+        }
     }
 }

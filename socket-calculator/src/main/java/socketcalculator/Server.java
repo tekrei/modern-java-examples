@@ -2,9 +2,9 @@ package socketcalculator;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.ExecutorService;
@@ -124,11 +124,12 @@ public class Server extends JFrame {
 
         private void handleClient(Socket socket) {
             try (socket;
-                 ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
-                 ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream())) {
-                in.setObjectInputFilter(OperationInputFilter.INSTANCE);
-                Operation request = calculate((Operation) in.readObject());
-                out.writeObject(request);
+                 DataInputStream in = new DataInputStream(socket.getInputStream());
+                 DataOutputStream out = new DataOutputStream(socket.getOutputStream())) {
+                Operation.OperationType operationType =
+                        Operation.OperationType.fromWireCode(in.readInt());
+                Operation request = new Operation(operationType, in.readInt(), in.readInt());
+                out.writeFloat(calculate(request).getResult());
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }

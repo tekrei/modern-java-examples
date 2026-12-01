@@ -4,8 +4,8 @@ import socketcalculator.Operation.OperationType;
 
 import javax.swing.*;
 import java.awt.*;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.net.Socket;
 
 /**
@@ -93,25 +93,16 @@ public class Client extends JFrame {
 
     private void calculate() {
         try {
-            // Create socket for connection to the server
-            Socket socket = new Socket(txtServer.getText(), Integer.parseInt(txtPort.getText()));
-            // Client request are stored in a Operation object
-            ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
-            // and sent to the server over created socket
-            out.writeObject(new Operation((OperationType) cmbOperation.getSelectedItem(),
-                    Integer.parseInt(txtNumber1.getText()),
-                    Integer.parseInt(txtNumber2.getText())));
-            out.flush();
-            // read result object from server
-            ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
-            in.setObjectInputFilter(OperationInputFilter.INSTANCE);
-            Operation operation = (Operation) in.readObject();
-            // write result to the label
-            lblResult.setText("Result : " + operation.getResult());
-            out.close();
-            in.close();
-            // close socket
-            socket.close();
+            try (Socket socket = new Socket(txtServer.getText(), Integer.parseInt(txtPort.getText()));
+                 DataOutputStream out = new DataOutputStream(socket.getOutputStream());
+                 DataInputStream in = new DataInputStream(socket.getInputStream())) {
+                OperationType operationType = (OperationType) cmbOperation.getSelectedItem();
+                out.writeInt(operationType.getWireCode());
+                out.writeInt(Integer.parseInt(txtNumber1.getText()));
+                out.writeInt(Integer.parseInt(txtNumber2.getText()));
+                out.flush();
+                lblResult.setText("Result : " + in.readFloat());
+            }
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
         }
