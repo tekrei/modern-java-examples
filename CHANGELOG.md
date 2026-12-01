@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.5.0] - 2026-12-01
+
+### Added
+- Added a LAN whiteboard with a Swing canvas, bounded TCP messages, and virtual-thread client handling.
+- Added protocol validation and loopback integration tests.
+
+### Changed
+- Bumped the shared Maven revision to 2.5.0.
+
+---
+
 ## [2.4.0] - 2026-12-01
 
 ### Added
