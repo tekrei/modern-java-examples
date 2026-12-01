@@ -104,6 +104,7 @@ public class Client extends JFrame {
             out.flush();
             // read result object from server
             ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
+            in.setObjectInputFilter(OperationInputFilter.INSTANCE);
             Operation operation = (Operation) in.readObject();
             // write result to the label
             lblResult.setText("Result : " + operation.getResult());

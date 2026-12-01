@@ -126,6 +126,7 @@ public class Server extends JFrame {
             try (socket;
                  ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
                  ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream())) {
+                in.setObjectInputFilter(OperationInputFilter.INSTANCE);
                 Operation request = calculate((Operation) in.readObject());
                 out.writeObject(request);
             } catch (Exception e) {

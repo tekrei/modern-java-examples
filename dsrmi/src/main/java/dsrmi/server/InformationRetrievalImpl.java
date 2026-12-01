@@ -12,7 +12,15 @@ import java.util.List;
 public class InformationRetrievalImpl implements
         InformationRetrieval {
 
-    final List<Currency> currencies = new TCMBReader().getCurrencies();
+    final List<Currency> currencies;
+
+    public InformationRetrievalImpl() {
+        this(new TCMBReader().getCurrencies());
+    }
+
+    InformationRetrievalImpl(List<Currency> currencies) {
+        this.currencies = List.copyOf(currencies);
+    }
 
     public static void main(String[] args) {
         try {
@@ -34,11 +42,32 @@ public class InformationRetrievalImpl implements
     }
 
     public float convertCurrency(String kod1, String kod2, float amount) {
+        if (!Float.isFinite(amount)) {
+            throw new IllegalArgumentException("Amount must be finite");
+        }
         Currency kod1Currency = getCurrency(kod1);
         Currency kod2Currency = getCurrency(kod2);
         if (kod1Currency != null && kod2Currency != null) {
-            float result = (kod1Currency.getForexBuying() / kod1Currency.getUnit())
-                    * amount / (kod2Currency.getForexSelling() / kod2Currency.getUnit());
+            float sourceBuying = kod1Currency.getForexBuying();
+            float sourceUnit = kod1Currency.getUnit();
+            float targetSelling = kod2Currency.getForexSelling();
+            float targetUnit = kod2Currency.getUnit();
+            if (!isPositiveFinite(sourceBuying) || !isPositiveFinite(sourceUnit)
+                    || !isPositiveFinite(targetSelling) || !isPositiveFinite(targetUnit)) {
+                throw new IllegalStateException("Currency rates and units must be finite and positive");
+            }
+
+            double sourceRate = (double) sourceBuying / sourceUnit;
+            double targetRate = (double) targetSelling / targetUnit;
+            double convertedAmount = sourceRate * amount / targetRate;
+            if (!Double.isFinite(convertedAmount) || Math.abs(convertedAmount) > Float.MAX_VALUE) {
+                throw new ArithmeticException("Converted amount exceeds the supported range");
+            }
+            float result = (float) convertedAmount;
+            if (convertedAmount != 0 && result == 0) {
+                throw new ArithmeticException("Converted amount is below the supported range");
+            }
+
             System.out.printf("%s %s is equal to %s %s%n", amount, kod1, result, kod2);
             return result;
         }
@@ -53,5 +82,9 @@ public class InformationRetrievalImpl implements
             }
         }
         return null;
+    }
+
+    private static boolean isPositiveFinite(float value) {
+        return Float.isFinite(value) && value > 0;
     }
 }
