@@ -6,10 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [2.1.0] - 2026-12-01
+## [2.2.0] - 2026-12-01
 
 ### Added
 - Added a Java 25 feature module covering module imports, scoped values, flexible constructor bodies, and compact source files.
+- Added a local-first Markdown knowledge base with file-backed notes and search.
 - Added focused tests for the Java 25 feature examples and documented how to build and run them.
 
 ### Changed

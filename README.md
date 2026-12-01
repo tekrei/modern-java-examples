@@ -1,15 +1,15 @@
 # modern-java-examples
 
-**Modern Java Examples** — A modular collection of 16 self-contained Java 25 example applications managed with a single Maven reactor POM.
+**Modern Java Examples** — A modular collection of 17 self-contained Java 25 example applications managed with a single Maven reactor POM.
 
 [![Java CI](https://github.com/tekrei/modern-java-examples/actions/workflows/ci.yml/badge.svg)](https://github.com/tekrei/modern-java-examples/actions/workflows/ci.yml)
 [![Java 25](https://img.shields.io/badge/Java-25-orange.svg)](https://openjdk.org/projects/jdk/25/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-red.svg)](https://maven.apache.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-The repository covers desktop GUI development (Swing and Java 3D), networking (Sockets and RMI), JDBC and SQLite, XML and JSON processing, reflection, image processing, multithreading, minimax AI, and stable Java 25 language/API features.
+The repository covers desktop GUI development (Swing and Java 3D), networking (Sockets and RMI), JDBC and SQLite, XML and JSON processing, reflection, image processing, multithreading, minimax AI, stable Java 25 language/API features, and a local Markdown knowledge base.
 
-> Originally written between 2005 and 2009, expanded and modernized in 2026 as a Java 25, 16-module Maven workspace.
+> Originally written between 2005 and 2009, expanded and modernized in 2026 as a Java 25, 17-module Maven workspace.
 
 ---
 
@@ -30,6 +30,7 @@ modern-java-examples/
 ├── db2pojo/                    # Database-to-POJO generator
 ├── dsrmi/                      # Distributed RMI example
 ├── java-25-features/           # Stable Java 25 language and API examples
+├── markdown-knowledge-base/    # Local Markdown notes with search
 ├── java3d-examples/            # Java 3D scenes and demos
 ├── jdbc/                       # JDBC and SQLite example
 ├── jdip/                       # Digital image-processing application
@@ -54,6 +55,7 @@ modern-java-examples/
 | [`db2pojo/`](./db2pojo) | `db2pojo.Db2Pojo` | Swing tool that generates POJO classes from database metadata. |
 | [`dsrmi/`](./dsrmi) | `dsrmi.client.ClientFrame` | Java RMI distributed information retrieval example with Jackson XML. |
 | [`java-25-features/`](./java-25-features) | `features.ModuleImportExample` | Module imports, scoped values, flexible constructor bodies, and compact source files. |
+| [`markdown-knowledge-base/`](./markdown-knowledge-base) | `knowledgebase.Main` | Local-first Markdown notes with title/content search and modified-time metadata. |
 | [`java3d-examples/`](./java3d-examples) | `j3d.DisplayFrame` | Java 3D scenes, animation, textures, lighting, and object loading. |
 | [`jdbc/`](./jdbc) | `jdbc.Main` | JDBC connection and SQLite data-access example. |
 | [`jdip/`](./jdip) | `jdip.MainWindow` | Digital image-processing application with reusable filters. |
@@ -67,38 +69,31 @@ modern-java-examples/
 
 ### Running an example
 
-Build the executable jars once from the repository root:
-
-```bash
-mvn -B clean package
-```
-
-Then use the module-specific command below. Each row describes the expected first result:
+The Maven command compiles the selected module and uses its `main.class` property,
+so no versioned jar filename needs to be maintained in this README. Each row
+describes the expected first result:
 
 | Module | Command | Expected result |
 | :--- | :--- | :--- |
-| `one-operation` | `java -jar one-operation/target/one-operation-2.1.0-jar-with-dependencies.jar` | Starts the arithmetic game. |
-| `chat` | `java -jar chat/target/chat-2.1.0-jar-with-dependencies.jar` | Opens the chat application. |
-| `currency-reader` | `java -jar currency-reader/target/currency-reader-2.1.0-jar-with-dependencies.jar` | Loads and displays current currency values; internet access is required. |
-| `db2pojo` | `java -jar db2pojo/target/db2pojo-2.1.0-jar-with-dependencies.jar` | Opens the database-to-POJO generator. |
-| `dsrmi` | `java -jar dsrmi/target/dsrmi-2.1.0-jar-with-dependencies.jar` | Starts the RMI client; an RMI service must be available. |
-| `java-25-features` | `java -jar java-25-features/target/java-25-features-2.1.0-jar-with-dependencies.jar` | Prints a summary of stable Java 25 features. |
-| `java3d-examples` | `java -jar java3d-examples/target/java3d-examples-2.1.0-jar-with-dependencies.jar` | Opens a Java 3D demo; platform-specific native libraries may be required. |
-| `jdbc` | `java -jar jdbc/target/jdbc-2.1.0-jar-with-dependencies.jar` | Starts the JDBC example. |
-| `jdip` | `java -jar jdip/target/jdip-2.1.0-jar-with-dependencies.jar` | Opens the image-processing application. |
-| `notepad` | `java -jar notepad/target/notepad-2.1.0-jar-with-dependencies.jar` | Opens the text editor. |
-| `online-translator` | `java -jar online-translator/target/online-translator-2.1.0-jar-with-dependencies.jar` | Opens the translator; provider requests require internet access. |
-| `reflection` | `java -jar reflection/target/reflection-2.1.0-jar-with-dependencies.jar` | Starts the reflection example. |
-| `simple-browser` | `java -jar simple-browser/target/simple-browser-2.1.0-jar-with-dependencies.jar` | Opens the browser with local SQLite bookmarks. |
-| `socket-calculator` | `java -jar socket-calculator/target/socket-calculator-2.1.0-jar-with-dependencies.jar` | Starts the calculator client; start its server first. |
-| `thread-sync` | `java -jar thread-sync/target/thread-sync-2.1.0-jar-with-dependencies.jar` | Runs the producer-consumer synchronization demo. |
-| `tic-tac-toe` | `java -jar tic-tac-toe/target/tic-tac-toe-2.1.0-jar-with-dependencies.jar` | Opens the Tic-Tac-Toe game. |
+| `one-operation` | `mvn -pl one-operation compile exec:java` | Starts the arithmetic game. |
+| `chat` | `mvn -pl chat compile exec:java` | Opens the chat application. |
+| `currency-reader` | `mvn -pl currency-reader compile exec:java` | Loads and displays current currency values; internet access is required. |
+| `db2pojo` | `mvn -pl db2pojo compile exec:java` | Opens the database-to-POJO generator. |
+| `dsrmi` | `mvn -pl dsrmi compile exec:java` | Starts the RMI client; an RMI service must be available. |
+| `java-25-features` | `mvn -pl java-25-features compile exec:java` | Prints a summary of stable Java 25 features. |
+| `markdown-knowledge-base` | `mvn -pl markdown-knowledge-base compile exec:java` | Opens a local Markdown note editor with live search. |
+| `java3d-examples` | `mvn -pl java3d-examples compile exec:java` | Opens a Java 3D demo; platform-specific native libraries may be required. |
+| `jdbc` | `mvn -pl jdbc compile exec:java` | Starts the JDBC example. |
+| `jdip` | `mvn -pl jdip compile exec:java` | Opens the image-processing application. |
+| `notepad` | `mvn -pl notepad compile exec:java` | Opens the text editor. |
+| `online-translator` | `mvn -pl online-translator compile exec:java` | Opens the translator; provider requests require internet access. |
+| `reflection` | `mvn -pl reflection compile exec:java` | Starts the reflection example. |
+| `simple-browser` | `mvn -pl simple-browser compile exec:java` | Opens the browser with local SQLite bookmarks. |
+| `socket-calculator` | `mvn -pl socket-calculator compile exec:java` | Starts the calculator client; start its server first. |
+| `thread-sync` | `mvn -pl thread-sync compile exec:java` | Runs the producer-consumer synchronization demo. |
+| `tic-tac-toe` | `mvn -pl tic-tac-toe compile exec:java` | Opens the Tic-Tac-Toe game. |
 
 Java 25 feature module output:
-
-```bash
-java -jar java-25-features/target/java-25-features-2.1.0-jar-with-dependencies.jar
-```
 
 ```text
 Java 25 stable features: module imports, Scoped Values, flexible constructor bodies
@@ -153,27 +148,21 @@ mvn test
 mvn -pl one-operation test
 ```
 
-All 16 modules include JUnit Jupiter test sources covering public APIs or isolated, testable example behavior.
+All 17 modules include JUnit Jupiter test sources covering public APIs or isolated, testable example behavior.
 
-Run a packaged application:
-
-```bash
-java -jar tic-tac-toe/target/tic-tac-toe-2.1.0-jar-with-dependencies.jar
-java -jar currency-reader/target/currency-reader-2.1.0-jar-with-dependencies.jar
-java -jar notepad/target/notepad-2.1.0-jar-with-dependencies.jar
-```
-
-If a module jar is not standalone, run its main class directly:
+Run a module through Maven:
 
 ```bash
-mvn -pl tic-tac-toe -Dexec.mainClass=xox.Main exec:java
+mvn -pl tic-tac-toe compile exec:java
+mvn -pl currency-reader compile exec:java
+mvn -pl notepad compile exec:java
 ```
 
 ---
 
 ## Maven Reactor
 
-The root [pom.xml](./pom.xml) is the parent POM and Maven reactor. Child modules inherit Java 25 compilation, JUnit Jupiter test support, Surefire, and assembly configuration.
+The root [pom.xml](./pom.xml) is the parent POM and Maven reactor. The release version is stored once in its `revision` property; child POMs use Maven's `${revision}` placeholder. Child modules also inherit Java 25 compilation, JUnit Jupiter test support, Surefire, and assembly configuration.
 
 ```bash
 mvn clean compile
