@@ -46,7 +46,11 @@ modern-java-examples/
 └── tic-tac-toe/                # Tic-Tac-Toe with minimax AI
 ```
 
----
+## Dependencies
+
+Running `mvn versions:use-latest-versions` in root folder will update dependencies of projects to latest versions.
+
+## LICENSE
 
 ## Projects Overview
 
