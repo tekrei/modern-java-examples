@@ -1,11 +1,16 @@
 package dsrmi.data;
 
+import tools.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+
 public class Currency implements java.io.Serializable {
+    @JacksonXmlProperty(localName = "CrossOrder", isAttribute = true)
     private float crossOrder;
     private float unit;
     private String isim;
+    @JacksonXmlProperty(localName = "Kod", isAttribute = true)
     private String kod;
     private String CurrencyName;
+    @JacksonXmlProperty(localName = "CurrencyCode", isAttribute = true)
     private String currencyCode;
     private float forexBuying;
     private float forexSelling;

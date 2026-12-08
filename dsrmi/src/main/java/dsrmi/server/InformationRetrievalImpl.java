@@ -24,7 +24,8 @@ public class InformationRetrievalImpl implements
 
     public static void main(String[] args) {
         try {
-            InformationRetrieval service = new InformationRetrievalImpl();
+            InformationRetrievalImpl service = new InformationRetrievalImpl();
+            System.out.printf("Retrieved %d currencies%n", service.currencies.size());
             InformationRetrieval stub = (InformationRetrieval) UnicastRemoteObject.exportObject(service, 0);
 
             Registry registry = LocateRegistry.createRegistry(1099);
